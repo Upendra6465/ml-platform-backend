@@ -1,0 +1,100 @@
+# Agent-based ML Platform Configuration
+# YAML configuration for all agents
+
+platform:
+  name: "Agent-based ML Platform"
+  version: "1.0.0"
+  description: "Metadata-driven ML workflow automation"
+
+agents:
+  ingestion:
+    name: "Ingestion Agent"
+    enabled: true
+    timeout_seconds: 1800
+    retry_count: 3
+    parameters:
+      supported_formats: ["csv", "xlsx", "xls", "parquet", "json"]
+      remove_duplicates: true
+      remove_empty_rows: true
+      remove_empty_columns: true
+
+  eda:
+    name: "EDA Agent"
+    enabled: true
+    timeout_seconds: 1800
+    parameters:
+      generate_statistics: true
+      detect_outliers: true
+      calculate_correlations: true
+      outlier_method: "iqr"
+      correlation_threshold: 0.7
+
+  labeling:
+    name: "Labeling Agent"
+    enabled: true
+    timeout_seconds: 1800
+    parameters:
+      auto_detect_target: true
+      check_class_imbalance: true
+      imbalance_threshold: 3.0
+
+  feature_engineering:
+    name: "Feature Engineering Agent"
+    enabled: true
+    timeout_seconds: 3600
+    parameters:
+      handle_missing: true
+      missing_strategy_numeric: "median"
+      missing_strategy_categorical: "most_frequent"
+      encode_categorical: true
+      scale_numeric: true
+      scaling_method: "standard"
+      drop_high_cardinality: true
+      cardinality_threshold: 0.5
+
+  model_building:
+    name: "Model Building Agent"
+    enabled: true
+    timeout_seconds: 1800
+    parameters:
+      max_models: 5
+      enable_hyperparameter_tuning: true
+      cv_folds: 3
+
+  model_training:
+    name: "Model Training Agent"
+    enabled: true
+    timeout_seconds: 7200
+    parameters:
+      test_size: 0.2
+      random_state: 42
+      enable_mlflow: true
+      calculate_feature_importance: true
+
+  model_deployment:
+    name: "Model Deployment Agent"
+    enabled: false
+    timeout_seconds: 1800
+    parameters:
+      generate_dockerfile: true
+      generate_api_script: true
+
+llm:
+  provider: "mistral"
+  model: "mistral-large-latest"
+  temperature: 0.1
+  max_tokens: 4096
+
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  artifact_root: "./mlflow-artifacts"
+  experiment_prefix: "ml_platform"
+
+database:
+  url: "postgresql+asyncpg://postgres:postgres@localhost:5432/ml_platform"
+
+storage:
+  upload_dir: "./data/uploads"
+  processed_dir: "./data/processed"
+  models_dir: "./data/models"
+  artifacts_dir: "./data/artifacts"
